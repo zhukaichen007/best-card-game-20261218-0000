@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tide &amp; Ember — Duel of the Four Currents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <main id="table">
+    <section id="foe-row">
+      <div id="foe-hero"></div>
+      <div id="foe-hand" aria-label="Rival hand, face up"></div>
+      <div id="foe-piles" class="piles"></div>
+    </section>
+    <div id="intent-strip"><span id="intent-text"></span></div>
+    <section id="board" aria-label="The three lanes"></section>
+    <section id="you-row">
+      <div id="you-hero"></div>
+      <div id="your-hand" aria-label="Your hand"></div>
+      <div id="your-piles" class="piles"></div>
+    </section>
+    <div id="banner" class="hidden"></div>
+  </main>
+  <aside id="rail">
+    <div id="rail-title">TIDE <span>&amp;</span> EMBER</div>
+    <div id="duel-meta"></div>
+    <div id="chain-box">
+      <div class="rail-label">CHAIN — same current in a row</div>
+      <div id="chain-meter"></div>
+      <div id="chain-note">2nd card +1/+1 · 3rd +2/+2 …</div>
+    </div>
+    <div id="energy-box">
+      <div class="rail-label">YOUR ENERGY</div>
+      <div id="energy-pips"></div>
+    </div>
+    <div class="rail-label">DUEL LOG</div>
+    <div id="log"></div>
+    <button id="end-turn" type="button">END TURN ⏎</button>
+    <div id="rail-buttons">
+      <button id="help-btn" type="button">? Help (H)</button>
+      <button id="mute-btn" type="button">♪ Sound (M)</button>
+      <button id="speed-btn" type="button">» Speed ×1</button>
+      <button id="restart-btn" type="button">↻ Restart (R)</button>
+    </div>
+    <div id="keys-note">Keys 1–7 pick a card · Q W E choose a lane · Space ends turn</div>
+  </aside>
+
+  <div id="title-screen" class="overlay">
+    <div class="title-inner">
+      <div class="title-kicker">A DUEL OF THE FOUR CURRENTS</div>
+      <h1>TIDE <span class="amp">&amp;</span> EMBER</h1>
+      <div id="title-fan"></div>
+      <p class="title-blurb">Three lanes. Four currents. Your rival's hand lies
+        <b>face-up</b> and its plan is announced — read it, counter it, chain
+        your currents, and bring three rivals down in a row.</p>
+      <div class="ring-line">
+        <span class="ring ember">▲ EMBER</span> burns
+        <span class="ring thorn">◆ THORN</span> roots
+        <span class="ring gilt">★ GILT</span> dams
+        <span class="ring tide">● TIDE</span> douses
+        <span class="ring ember">▲ EMBER</span>
+        <span class="ring-note">— beating current deals +1 damage</span>
+      </div>
+      <div class="title-buttons">
+        <button id="start-calm" type="button" class="big-btn">▶ &nbsp;DUEL — CALM</button>
+        <button id="start-storm" type="button" class="big-btn storm">⛈ &nbsp;DUEL — STORM (+score)</button>
+      </div>
+      <div class="title-how">
+        Click a glowing card, then a lane (or a target for spells).
+        Click your creature, then what it should hit. Guards must be fought first.
+        Same-current cards in one turn <b>chain</b>: +1/+1, +2/+2…
+      </div>
+    </div>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <div class="end-inner">
+      <div id="end-kicker"></div>
+      <h1 id="end-title"></h1>
+      <p id="end-blurb"></p>
+      <div id="end-stats"></div>
+      <div class="title-buttons">
+        <button id="end-next" type="button" class="big-btn"></button>
+        <button id="end-menu" type="button" class="big-btn ghost">Title screen</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help-screen" class="overlay hidden">
+    <div class="help-inner">
+      <h2>How the duel works</h2>
+      <ul>
+        <li><b>Goal:</b> bring the rival hero to 0 life before yours falls. Win
+          three duels in a row to take the Vault.</li>
+        <li><b>Energy:</b> refills each turn and grows by 1 (max 8). The blue
+          orb on a card is its cost.</li>
+        <li><b>Lanes:</b> creatures stand in one of three lanes. A creature
+          with no rival opposite may strike the rival hero; a <b>Guard</b>
+          anywhere must be attacked before anything else. Damage beyond
+          what fells a defender <b>overflows</b> onto its hero.</li>
+        <li><b>The ring:</b> ▲ Ember burns ◆ Thorn, ◆ Thorn roots ★ Gilt,
+          ★ Gilt dams ● Tide, ● Tide douses ▲ Ember. Attacking a creature
+          your current beats deals +1 damage.</li>
+        <li><b>Chains:</b> play same-current cards back-to-back in one turn —
+          the 2nd gains +1/+1 (spells +1 effect), the 3rd +2/+2, and so on.
+          Switching current breaks the chain.</li>
+        <li><b>Read the rival:</b> its hand is face-up and the strip above the
+          lanes announces its plan. Counter its current before it lands.</li>
+        <li><b>Keywords:</b> ⛨ Guard blocks · » Swift attacks at once ·
+          ♥ Leech heals its hero · ✳ Blast splashes neighbouring lanes.</li>
+        <li><b>Keys:</b> 1–7 pick a hand card, Q/W/E pick a lane, arrows +
+          Enter aim attacks, Space ends the turn, H help, M mute, R restart.</li>
+      </ul>
+      <button id="help-close" type="button" class="big-btn">Back to the duel</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
